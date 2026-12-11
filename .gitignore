@@ -1,0 +1,13 @@
+/.codex/
+/.pf/
+/AGENTS.md
+/.secrets/
+/.dist/
+/.packages/
+/.serena/
+/.idea/
+/.venv/
+__pycache__/
+*.phar
+*.tmp
+*.bak

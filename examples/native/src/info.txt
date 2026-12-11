@@ -1,0 +1,4 @@
+Version __BUILD_VERSION__
+Date __BUILD_DATE__
+Author __AUTHOR_URL__
+Label __PROJECT_LABEL__

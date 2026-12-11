@@ -1,0 +1,7 @@
+{
+  "dateFormat": "Y-m-d",
+  "tokens": {
+    "__AUTHOR_URL__": "https://example.org"
+  },
+  "exclude": ["**/*.local", "**/.company/**"]
+}

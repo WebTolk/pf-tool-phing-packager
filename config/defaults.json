@@ -1,0 +1,15 @@
+{
+  "packageDir": ".packages",
+  "packageNamePattern": "{name}_{version}.zip",
+  "phpStormCopyrightsPath": ".idea/copyright",
+  "packageJsonPath": "build/package.json",
+  "dateFormat": "Y-m-d",
+  "textExtensions": ["php", "xml", "ini", "json", "md", "txt", "yml", "yaml", "js", "mjs", "cjs", "ts", "html", "css", "scss", "sql", "sh", "py", "properties", "toml"],
+  "exclude": ["**/.agents/**", "**/.pf/**", "**/.codex/**", "**/.secrets/**", "**/.git/**", "**/.git", "**/.github/**", "**/.idea/**", "**/.packages/**", "**/.phing/**", "**/.serena/**", "**/.env", "**/.env.*"],
+  "replace": {
+    "sinceResetToken": "__DEPLOY_VERSION__",
+    "deployDateToken": "__DEPLOY_DATE__",
+    "deployVersionToken": "__DEPLOY_VERSION__"
+  }
+}
+

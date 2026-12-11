@@ -1,0 +1,37 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<project name="PF Phing Packager" default="1. Info">
+    <dirname property="packagerRoot" file="${phing.file.PF Phing Packager}"/>
+    <property name="config" value=""/>
+    <property name="targetRoot" value=""/>
+    <property name="workspaceConfig" value=""/>
+    <property name="buildVersion" value=""/>
+    <property name="buildDate" value=""/>
+
+    <taskdef name="pfpackage" classname="PfPackagerTask" classpath="${packagerRoot}/src"/>
+    <taskdef name="project" classname="PfPackagerTask" classpath="${packagerRoot}/src"/>
+
+    <target name="1. Info" description="Show loaded packaging info">
+        <pfpackage action="info" config="${config}" root="${targetRoot}" workspace="${workspaceConfig}" version="${buildVersion}" date="${buildDate}"/>
+    </target>
+
+    <target name="2. Prepare release" description="Apply release metadata to files">
+        <pfpackage action="prepareRelease" config="${config}" root="${targetRoot}" workspace="${workspaceConfig}" version="${buildVersion}" date="${buildDate}"/>
+    </target>
+
+    <target name="3. Package release" description="Create release ZIP package">
+        <pfpackage action="packageRelease" config="${config}" root="${targetRoot}" workspace="${workspaceConfig}" version="${buildVersion}" date="${buildDate}"/>
+    </target>
+
+    <target name="4. Reset to dev" description="Apply developer metadata after packaging">
+        <pfpackage action="prepareDev" config="${config}" root="${targetRoot}" workspace="${workspaceConfig}" version="${buildVersion}" date="${buildDate}"/>
+    </target>
+
+    <target name="5. Package dev" description="Create developer ZIP package">
+        <pfpackage action="packageDev" config="${config}" root="${targetRoot}" workspace="${workspaceConfig}" version="${buildVersion}" date="${buildDate}"/>
+    </target>
+
+    <target name="6. Reset since" description="Reset @since tags back to deploy token">
+        <pfpackage action="resetSince" config="${config}" root="${targetRoot}" workspace="${workspaceConfig}" version="${buildVersion}" date="${buildDate}"/>
+    </target>
+</project>
+

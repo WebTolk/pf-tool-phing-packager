@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="Native Phing Example" default="info" basedir=".">
+    <property name="BUILD_VERSION" value="1.0.0"/>
+    <property name="workspace.AUTHOR_URL" value="https://example.com"/>
+    <property name="authorUrl" value="${workspace.AUTHOR_URL}"/>
+    <property name="stage" value="${project.basedir}/.packages/native-stage"/>
+    <property name="out" value="${project.basedir}/.packages"/>
+    <taskdef name="projectlabel" classname="ExampleProjectLabel" classpath="${project.basedir}/tasks"/>
+
+    <target name="info">
+        <echo message="Native build ${BUILD_VERSION} from ${project.basedir}"/>
+    </target>
+    <target name="package" depends="info">
+        <projectlabel/>
+        <delete dir="${stage}" quiet="true"/>
+        <mkdir dir="${stage}"/>
+        <copy todir="${stage}">
+            <fileset dir="${project.basedir}/src" excludes="${PACKAGER_EXCLUDES}">
+                <exclude name="**/*.draft"/>
+            </fileset>
+            <filterchain>
+                <replacetokens begintoken="__" endtoken="__">
+                    <token key="BUILD_VERSION" value="${BUILD_VERSION}"/>
+                    <token key="BUILD_DATE" value="${BUILD_DATE}"/>
+                    <token key="AUTHOR_URL" value="${authorUrl}"/>
+                    <token key="PROJECT_LABEL" value="${project.label}"/>
+                </replacetokens>
+            </filterchain>
+        </copy>
+        <zip destfile="${out}/native-${BUILD_VERSION}.zip">
+            <fileset dir="${stage}"/>
+        </zip>
+        <delete dir="${stage}"/>
+    </target>
+</project>

@@ -1,0 +1,10 @@
+{
+  "name": "my-project",
+  "version": "1.0.0",
+  "root": "../..",
+  "packageDir": "dist",
+  "exclude": ["**/node_modules/**", "tests/**"],
+  "tokens": {
+    "__AUTHOR_URL__": "https://example.com"
+  }
+}

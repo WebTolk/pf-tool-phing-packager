@@ -1,0 +1,39 @@
+schema_version: 1
+type: tool_package
+kind: tool_package
+id: phing-packager
+name: Phing Packager
+version: 1.0.0
+license: Apache-2.0
+entrypoint: bin/packager.php
+build_file: build.xml
+capability: project_zip_packaging
+healthcheck:
+  args:
+    - --help
+dependencies:
+  php_cli: ">=8.1"
+  phing:
+    bundled: false
+    preferred: "3.1.2"
+    legacy: "2.17.4"
+    source: https://www.phing.info/#installation
+    releases: https://github.com/phingofficial/phing/releases
+update_sites:
+  - id: webtolk-github
+    enabled: true
+    channel: stable
+    manifest_url: https://github.com/WebTolk/pf-tool-phing-packager/releases/latest/download/update-manifest.json
+    changelog_url: https://github.com/WebTolk/pf-tool-phing-packager/blob/main/CHANGELOG.md
+    trust:
+      require_https: true
+      require_sha256: true
+      allow_unsigned: true
+      signature_required: false
+    policy:
+      check_interval_hours: 24
+      auto_check: true
+      auto_stage: false
+      auto_apply: false
+      allow_apply: false
+      notify_operator: true
