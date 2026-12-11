@@ -5,6 +5,7 @@ import shutil
 import subprocess
 import tempfile
 import unittest
+from xml.sax.saxutils import quoteattr
 import zipfile
 
 
@@ -216,6 +217,27 @@ class PackagerTest(unittest.TestCase):
 ''')
         self.command("phing", "--build-file=phing.xml", f"--config={config}", "--target=release", phing=PHING)
         self.assertEqual(self.archive()["source.txt"], b"1.2.3")
+
+    @unittest.skipUnless(PHING, "Set TEST_PHING_3 to the Phing 3 PHAR.")
+    def test_direct_project_xml_import_finds_shared_task(self):
+        self.config()
+        self.write(self.project / "source.txt", "__BUILD_VERSION__")
+        shared_build = quoteattr((ROOT / "build.xml").as_posix())
+        self.write(self.project / "phing.xml", f'''
+<project name="Direct Project Bridge" default="3. Package release">
+    <property name="config" value=".pf/build/package.config.json"/>
+    <property name="targetRoot" value="."/>
+    <import file={shared_build}/>
+</project>
+''')
+        for phing in filter(None, (PHING, LEGACY_PHING)):
+            with self.subTest(phing=Path(phing).name):
+                result = subprocess.run(
+                    [PHP, phing, "-f", "phing.xml"], cwd=self.project,
+                    capture_output=True, encoding="utf-8", errors="replace", timeout=30,
+                )
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                self.assertEqual(self.archive()["source.txt"], b"1.2.3")
 
     @unittest.skipUnless(LEGACY_PHING, "Set TEST_PHING_2 to the Phing 2.17.4 PHAR.")
     def test_legacy_project_uses_its_task_with_shared_phar(self):

@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <project name="PF Phing Packager" default="1. Info">
-    <dirname property="packagerRoot" file="${phing.file.PF Phing Packager}"/>
+    <property name="packagerRoot" value="${phing.dir.pf_phing_packager}"/>
     <property name="config" value=""/>
     <property name="targetRoot" value=""/>
     <property name="workspaceConfig" value=""/>
